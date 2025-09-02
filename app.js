@@ -4,6 +4,10 @@ import express from "express";
 
 import cors from "cors";
 
+import dotenv from "dotenv";
+
+dotenv.config();
+
 // Configuração CORS para permitir apenas a URL específica
 
 const app = express();
@@ -70,9 +74,13 @@ app.get("/api/guia-jogos", (req, res) => {
     });
 });
 
+const user = process.env.MONGO_USER;
+
+const password = process.env.MONGO_PASSWORD;
+
 mongoose
   .connect(
-    "mongodb+srv://arthurveiga1105:FMTOO574YAuRoe6q@cluster0.pfmsxk9.mongodb.net/games?retryWrites=true&w=majority&appName=Cluster0"
+    `mongodb+srv://${user}:${password}@cluster0.pfmsxk9.mongodb.net/games?retryWrites=true&w=majority&appName=Cluster0`
   )
   .then(() => {
     console.log("Conexão com o MongoDB estabelecida com sucesso");
